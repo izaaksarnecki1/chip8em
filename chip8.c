@@ -6,6 +6,25 @@
 #include <stdlib.h>
 #include <string.h>
 
+// ------- OPS -------
+static void OP_00E0(chip8 *c);
+
+static void OP_00EE(chip8 *c);
+
+static void OP_0NNN(chip8 *c); // obsolete.
+
+static void OP_1NNN(chip8 *c, uint16_t nnn);
+
+static void OP_2NNN(chip8 *c, uint16_t nnn);
+
+static void OP_6XNN(chip8 *c, uint8_t x, uint8_t kk);
+
+static void OP_7XNN(chip8 *c, uint8_t x, uint8_t kk);
+
+static void OP_ANNN(chip8 *c, uint16_t nnn);
+
+static void OP_DXYN(chip8 *c, uint8_t x, uint8_t y, uint8_t n);
+
 static const uint8_t fontset[] = {
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
@@ -83,11 +102,21 @@ int chip8_cycle(chip8 *c) {
 
   // execute
   switch ((c->opcode & 0xF000) >> 12) {
-  case 0:
-    OP_00E0(c);
+  case 0x0:
+    switch (kk) {
+    case 0xE0:
+      OP_00E0(c);
+      break;
+    case 0xEE:
+      OP_00EE(c);
+      break;
+    }
     break;
-  case 1:
+  case 0x1:
     OP_1NNN(c, nnn);
+    break;
+  case 0x2:
+    OP_2NNN(c, nnn);
     break;
   case 6:
     OP_6XNN(c, x, kk);
@@ -117,8 +146,28 @@ void OP_00E0(chip8 *c) {
   memset(c->videobuffer, 0, VIDEO_WIDTH * VIDEO_HEIGHT * sizeof(uint32_t));
 }
 
+void OP_00EE(chip8 *c) {
+  // return from a subroutine
+  if (c->sp == 0) {
+    return;
+  }
+  c->sp--;
+  c->pc = c->stack[c->sp];
+}
+
+void OP_0NNN(chip8 *c) { // obsolete, treat as noop
+}
+
 void OP_1NNN(chip8 *c, uint16_t nnn) {
   // jumps to address NNN
+  c->pc = nnn;
+}
+
+void OP_2NNN(chip8 *c, uint16_t nnn) {
+  // Call subroutine at nnn
+  if (c->pc >= STACK_SIZE)
+    return;
+  c->stack[c->sp++] = c->pc;
   c->pc = nnn;
 }
 

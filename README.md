@@ -6,7 +6,7 @@ Build with `make`
 
 ## Instructions
 
-Currently, only a select few instructions are implemented. However, there is enough instructions in place to run IBM_logo.ch8. 
+Currently, only a select few instructions are implemented. However, there is enough instructions in place to run IBM_logo.ch8.
 The available instructions are:
 
 - `00E0` which clears the display.
@@ -28,23 +28,11 @@ A simple display is built with SDL2. This example is running IBM_log.ch8.
 <img width="647" height="350" alt="image" src="https://github.com/user-attachments/assets/9e2fc19c-11a3-4709-914c-5af9e18d2417" />
 
 ## Future work
+
 - [x] **Cycle Loop** - impl an actual cycle loop in `main`\
 - [x] **SDL Window** - get an acutal window up and running, init a renderer, impl a basic event loop
 - [x] **Render videobuffer** - display videobuffer in each frame
-- [x] **Decouple timing** - Seperate  CPU speed, 60hz timers and 60hz display
+- [x] **Decouple timing** - Seperate CPU speed, 60hz timers and 60hz display
 - [ ] **Input** - map keyboard buttons to keypad array and connect them to sdl events.
 - [ ] **Implement remaining opcodes**
 - [ ] **Timers and sound** - decreement delay and sound timers, and a sound
-
-
-
-
-
-
-
-
-
-
-
-
-
